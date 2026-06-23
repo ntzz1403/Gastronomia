@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desafio dos EPIs - Gastronomia</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#ff9a3c,#ffd27d);
+    text-align:center;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    background:white;
+    max-width:700px;
+    margin:auto;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+h1{
+    color:#d35400;
+}
+
+button{
+    display:block;
+    width:100%;
+    margin:10px 0;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:#f39c12;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#e67e22;
+}
+
+#resultado{
+    font-size:22px;
+    color:green;
+    margin-top:20px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>🦺 Desafio dos EPIs na Gastronomia 🍳</h1>
+
+<h2 id="pergunta"></h2>
+
+<div id="respostas"></div>
+
+<div id="resultado"></div>
+
+</div>
+
+<script>
+
+const perguntas = [
+{
+pergunta:"Qual EPI protege as mãos durante o preparo dos alimentos?",
+respostas:["Touca", "Luva", "Óculos de proteção", "Máscara"],
+correta:1
+},
+
+{
+pergunta:"Qual item é obrigatório para evitar que cabelos caiam nos alimentos?",
+respostas:["Avental", "Touca", "Botas", "Luvas"],
+correta:1
+},
+
+{
+pergunta:"Qual calçado é mais indicado na cozinha?",
+respostas:["Chinelo", "Tênis comum", "Sapato antiderrapante", "Sandália"],
+correta:2
+},
+
+{
+pergunta:"O avental serve principalmente para:",
+respostas:[
+"Decorar o uniforme",
+"Proteger o corpo contra sujeiras e respingos",
+"Proteger a cabeça",
+"Substituir as luvas"
+],
+correta:1
+},
+
+{
+pergunta:"Qual atitude aumenta a segurança na cozinha?",
+respostas:[
+"Deixar líquidos derramados no chão",
+"Correr entre os equipamentos",
+"Lavar as mãos frequentemente",
+"Usar celular durante o preparo"
+],
+correta:2
+}
+
+];
+
+let atual = 0;
+let pontos = 0;
+
+function mostrarPergunta(){
+
+if(atual >= perguntas.length){
+
+document.getElementById("pergunta").innerHTML="Fim do jogo!";
+document.getElementById("respostas").innerHTML="";
+document.getElementById("resultado").innerHTML=
+"Você acertou "+pontos+" de "+perguntas.length+" perguntas.";
+
+return;
+}
+
+document.getElementById("pergunta").innerHTML =
+perguntas[atual].pergunta;
+
+let html = "";
+
+perguntas[atual].respostas.forEach((resp,indice)=>{
+html += `<button onclick="responder(${indice})">${resp}</button>`;
+});
+
+document.getElementById("respostas").innerHTML = html;
+
+}
+
+function responder(indice){
+
+if(indice === perguntas[atual].correta){
+pontos++;
+}
+
+atual++;
+mostrarPergunta();
+
+}
+
+mostrarPergunta();
+
+</script>
+
+</body>
+  </html>
